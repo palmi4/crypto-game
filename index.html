@@ -157,7 +157,12 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   </div>
 
   <div class="panel" id="pC" role="tabpanel" aria-labelledby="tabC">
-    <div class="news" id="news"><b>Новости:</b> рынок открыт. Прогнозы выходят каждые 10 секунд.</div>
+    <div class="news" id="news"><b>Новости:</b> рынок открыт. Прогнозы выходят каждые 20 секунд.</div>
+    <div class="card" id="hintCard">
+      <div id="hintInfo" style="font-size:15px"></div>
+      <div class="hold" id="hintClk" style="margin-top:2px"></div>
+      <button class="btn upg" id="hintBtn" style="width:100%;margin-top:10px">Узнать исход</button>
+    </div>
     <div class="section-title">Крипто</div>
     <div class="list" id="list"></div>
   <div class="card trade" id="trade">
@@ -191,7 +196,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   </div>
 
   <div class="panel" id="pM" role="tabpanel" aria-labelledby="tabM" hidden>
-    <div class="news" id="news2"><b>Новости:</b> рынок открыт. Прогнозы выходят каждые 10 секунд.</div>
+    <div class="news" id="news2"><b>Новости:</b> рынок открыт. Прогнозы выходят каждые 20 секунд.</div>
     <div class="card trade farm">
       <div class="trade-head">
         <div>
@@ -241,12 +246,12 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
 
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="restart ghost" id="tutOpen">Как играть</button><button class="restart" id="restart2">Начать заново</button><button class="restart ghost" id="diffOpen">Сложность</button></div>
 
-  <p class="foot">Стартовые цены взяты из Walt (бывший Кошелёк) на 7 декабря 2026. Gram — новое название Toncoin (TON). Дальше цены меняются случайно каждые 2 секунды, время игры не ограничено, прогресс сохраняется в этом браузере, комиссия за сделку 0,3%. Каждые 10 секунд выходит прогноз на одну из монет (кроме USDT и Bitcoin): ещё через 10 секунд она либо взлетает на 1000%, либо обваливается на 90% и остаётся в игре по новой цене; шансы зависят от выбранной сложности. Видеокарт можно купить не больше 10, добыча идёт раз в 40 секунд. Это игра, не инвестсовет.</p>
+  <p class="foot">Стартовые цены взяты из Walt (бывший Кошелёк) на 7 декабря 2026. Gram — новое название Toncoin (TON). Дальше цены меняются случайно каждые 2 секунды, время игры не ограничено, прогресс сохраняется в этом браузере, комиссия за сделку 0,3%. Каждые 20 секунд выходит прогноз на одну из монет (кроме USDT и Bitcoin): ещё через 20 секунд она либо взлетает на 1000%, либо обваливается на 90% и остаётся в игре по новой цене; шансы зависят от выбранной сложности. Исход можно узнать заранее за деньги (5% капитала, не меньше 1 000 ₽). Видеокарт можно купить не больше 10, добыча идёт раз в 40 секунд. Это игра, не инвестсовет.</p>
 </div>
 
 <script>
 (function(){
-  var START_CASH=150000, UPDATE_SEC=2, FEE=0.003, HN=70, GPU_PRICE=50000, GPU_SELL=0.8, GPU_BTC=0.000035, GPU_MAX=10, MINE_SEC=40, MINE_UPD=MINE_SEC/UPDATE_SEC, UPG_BASE=2000, DRIFT=0.0003, FC_SEC=10, FC_UPD=FC_SEC/UPDATE_SEC, UP_MULT=11, CRASH_MULT=0.1, WHEEL_COST=10000000;
+  var START_CASH=150000, UPDATE_SEC=2, FEE=0.003, HN=70, GPU_PRICE=50000, GPU_SELL=0.8, GPU_BTC=0.000035, GPU_MAX=10, MINE_SEC=40, MINE_UPD=MINE_SEC/UPDATE_SEC, UPG_BASE=2000, DRIFT=0.0003, FC_SEC=20, FC_UPD=FC_SEC/UPDATE_SEC, UP_MULT=11, CRASH_MULT=0.1, WHEEL_COST=10000000, HINT_PCT=0.05, HINT_MIN=1000;
   var DIFF={
     easy:{name:'Легко',up:0.7,mine:1},
     normal:{name:'Средне',up:0.5,mine:0.75},
@@ -267,6 +272,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
 
   function DIF(){return DIFF[S.diff]||DIFF.easy}
   function mineRate(){return GPU_BTC*DIF().mine}
+  function hintCost(){return Math.max(HINT_MIN,Math.round(total()*HINT_PCT))}
   function coinsValue(){var t=0;COINS.forEach(function(c){t+=S.hold[c.id]*c.price});return t}
   function say(h){$('news').innerHTML=h;$('news2').innerHTML=h}
   function byId(id){return COINS.filter(function(x){return x.id===id})[0]}
@@ -285,7 +291,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
 
   function reset(dk){
     var keep=(typeof dk==='string')?dk:((S&&S.diff)||null);
-    S={diff:keep,pend:null,goalIdx:0,cash:START_CASH,hold:{},hist:{},base:{},left:UPDATE_SEC,over:false,gpus:0,mined:0,upg:0,ach:{},stats:{trades:0,verity:0,burned:0},prev:{},n:0,mineTick:0,fc:null};
+    S={diff:keep,pend:null,goalIdx:0,cash:START_CASH,hold:{},hist:{},base:{},left:UPDATE_SEC,over:false,gpus:0,mined:0,upg:0,ach:{},stats:{trades:0,verity:0,burned:0},prev:{},n:0,mineTick:0,fc:null,fcUp:null,fcSeen:false};
     COINS.forEach(function(c){
       c.price=c.start||c.price; c.start=c.price; c.trend=0;
       S.hold[c.id]=0; S.hist[c.id]=makeHistory(c); S.base[c.id]=c.price; S.prev[c.id]=c.price;
@@ -307,10 +313,17 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
     if(S.over||paused)return;
     lastSeen=Date.now();
     S.left--;
-    if(S.left>0){$('timer').textContent='Цены через '+clock(S.left);mineClock();return}
+    if(S.left>0){$('timer').textContent='Цены через '+clock(S.left);mineClock();fcClock();return}
     S.left=UPDATE_SEC;
     update();
     render();
+  }
+
+  function fcClock(){
+    var el=$('hintClk'); if(!el||!S.hist)return;
+    if(!S.fc){el.textContent='';return}
+    var left=(FC_UPD-((S.n||0)%FC_UPD)-1)*UPDATE_SEC+S.left;
+    el.textContent='Итог через '+clock(Math.max(left,0));
   }
 
   function mineClock(){
@@ -352,7 +365,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   function forecast(){
     var msg='';
     if(S.fc){
-      var c=byId(S.fc), up=Math.random()<DIF().up;
+      var c=byId(S.fc), up=(typeof S.fcUp==='boolean')?S.fcUp:Math.random()<DIF().up;
       if(up){
         c.price=Math.min(c.price*UP_MULT,c.start*1e6);
         msg='<b>Итог прогноза:</b> '+c.name+' взлетела на 1000% <span class="up">↑</span>';
@@ -366,7 +379,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
     }
     var pool=COINS.filter(function(x){return x.id!=='usdt'&&x.id!=='btc'});
     var n=pool[Math.floor(Math.random()*pool.length)];
-    S.fc=n.id;
+    S.fc=n.id; S.fcUp=Math.random()<DIF().up; S.fcSeen=false;
     say((msg?msg+'<br>':'')+'<b>Новый прогноз:</b> по '+n.name+' ждут сильное движение: взлёт на 1000% (шанс '+Math.round(DIF().up*100)+'%) или обвал на 90%. Итог через '+FC_SEC+' секунд.');
   }
 
@@ -389,7 +402,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   function save(){
     try{
       localStorage.setItem(KEY,JSON.stringify({
-        t:Date.now(),cash:S.cash,hold:S.hold,hist:S.hist,base:S.base,left:S.left,gpus:S.gpus,mined:S.mined,upg:S.upg,ach:S.ach,stats:S.stats,sel:sel,n:S.n,mineTick:S.mineTick,fc:S.fc,diff:S.diff,pend:S.pend,goalIdx:S.goalIdx,
+        t:Date.now(),cash:S.cash,hold:S.hold,hist:S.hist,base:S.base,left:S.left,gpus:S.gpus,mined:S.mined,upg:S.upg,ach:S.ach,stats:S.stats,sel:sel,n:S.n,mineTick:S.mineTick,fc:S.fc,fcUp:S.fcUp,fcSeen:S.fcSeen,diff:S.diff,pend:S.pend,goalIdx:S.goalIdx,
         coins:COINS.map(function(c){return {id:c.id,price:c.price,start:c.start,trend:c.trend}})
       }));
     }catch(e){}
@@ -421,7 +434,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
       var raw=localStorage.getItem(KEY); if(!raw)return false;
       var d=JSON.parse(raw);
       if(!d||typeof d.cash!=='number'||!d.coins)return false;
-      S={cash:d.cash,hold:d.hold||{},hist:d.hist||{},base:d.base||{},left:Math.min(d.left||UPDATE_SEC,UPDATE_SEC),over:false,gpus:d.gpus||0,mined:d.mined||0,upg:d.upg||0,ach:d.ach||{},stats:Object.assign({trades:0,verity:0,burned:0},d.stats||{}),prev:{},n:d.n||0,mineTick:d.mineTick||0,fc:d.fc||null,diff:d.diff||null,pend:d.pend||null,goalIdx:d.goalIdx||0,legacy:!d.diff};
+      S={cash:d.cash,hold:d.hold||{},hist:d.hist||{},base:d.base||{},left:Math.min(d.left||UPDATE_SEC,UPDATE_SEC),over:false,gpus:d.gpus||0,mined:d.mined||0,upg:d.upg||0,ach:d.ach||{},stats:Object.assign({trades:0,verity:0,burned:0},d.stats||{}),prev:{},n:d.n||0,mineTick:d.mineTick||0,fc:d.fc||null,fcUp:(typeof d.fcUp==='boolean')?d.fcUp:null,fcSeen:!!d.fcSeen,diff:d.diff||null,pend:d.pend||null,goalIdx:d.goalIdx||0,legacy:!d.diff};
       sel=d.sel||'gram';
       d.coins.forEach(function(sc){
         var c=COINS.filter(function(x){return x.id===sc.id})[0];
@@ -503,6 +516,12 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
     $('wBtn').disabled=!!S.pend||!S.diff||S.cash<WHEEL_COST;
     $('wBtn').textContent=S.pend?'Крутится…':(wArmed?'Точно? Спишется '+money(WHEEL_COST)+', 50% потерять всё':'Крутить за '+money(WHEEL_COST));
     $('diffOpen').textContent='Сложность: '+(S.diff?DIFF[S.diff].name:'не выбрана');
+    var hc=hintCost(), fcC=S.fc?byId(S.fc):null;
+    if(fcC)$('hintInfo').innerHTML='Прогноз на <b>'+fcC.name+'</b>: '+(S.fcSeen?(S.fcUp?'<span class="up">взлетит на 1000% ↑</span>':'<span class="down">обвалится на 90% ↓</span>'):'исход пока неизвестен');
+    else $('hintInfo').textContent='Первый прогноз скоро появится';
+    $('hintBtn').textContent=S.fcSeen?'Подсказка куплена':'Узнать исход за '+money(hc);
+    $('hintBtn').disabled=!fcC||!!S.fcSeen||!!S.pend||S.cash<hc;
+    fcClock();
     renderGoal();
     draw(c);
     save();
@@ -604,7 +623,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
       {t:'Добро пожаловать',b:['Вы начинаете с '+money(START_CASH)+'. Покупайте монеты, пока они дешёвые, и продавайте, когда подорожают.','Цели идут по очереди: сначала '+money(goalAt(0).goal)+' (награда '+money(goalAt(0).reward)+'), потом '+money(goalAt(1).goal)+' (награда '+money(goalAt(1).reward)+') и так далее, награды растут. В капитал входят рубли, монеты и видеокарты по цене перепродажи.']},
       {t:'Три вкладки',b:['«Крипта»: новости и прогнозы, список монет, график, покупка и продажа, улучшение роста.','«Майнинг»: покупка видеокарт, которые добывают биткоины.','«Колесо»: рискованное колесо удачи.']},
       {t:'Как идёт торговля',b:['Цены меняются каждые 2 секунды. Нажмите на монету в списке, и ниже откроются график и кнопки покупки и продажи.','За каждую сделку берётся комиссия 0,3%. USDT почти не двигается, на нём можно переждать бурю.']},
-      {t:'Прогнозы и сложность',b:['Каждые '+FC_SEC+' секунд в новостях вверху вкладки «Крипта» выходит прогноз на одну из монет. USDT и Bitcoin в прогнозах не участвуют.','Через '+FC_SEC+' секунд после прогноза монета либо взлетает на 1000%, либо обваливается на 90%. На сложности «'+d.name+'» шанс взлёта '+up+'%, шанс обвала '+(100-up)+'%.','После обвала монета не пропадает: она остаётся в игре по новой цене, и ваши монеты остаются при вас.']},
+      {t:'Прогнозы и сложность',b:['Каждые '+FC_SEC+' секунд в новостях вверху вкладки «Крипта» выходит прогноз на одну из монет. USDT и Bitcoin в прогнозах не участвуют.','Через '+FC_SEC+' секунд после прогноза монета либо взлетает на 1000%, либо обваливается на 90%. На сложности «'+d.name+'» шанс взлёта '+up+'%, шанс обвала '+(100-up)+'%.','После обвала монета не пропадает: она остаётся в игре по новой цене, и ваши монеты остаются при вас.','Исход можно узнать заранее за деньги. Подсказка стоит '+Math.round(HINT_PCT*100)+'% вашего капитала (не меньше '+money(HINT_MIN)+'): чем вы богаче, тем она дороже. Она говорит точно, взлетит монета или обвалится.']},
       {t:'Как заработать больше',b:['Видеокарта за '+money(GPU_PRICE)+' раз в '+MINE_SEC+' секунд приносит '+(mineRate()*MINE_SEC).toLocaleString('ru-RU',{maximumFractionDigits:6})+' BTC. Больше '+GPU_MAX+' видеокарт купить нельзя. Продать видеокарту можно за 80% цены.','Улучшение роста стоит от 2 000 ₽, каждое следующее вдвое дороже. Оно ускоряет рост всех монет, кроме USDT и Bitcoin.','За достижения дают бонусные рубли.']},
       {t:'Колесо удачи',b:['Один оборот стоит '+money(WHEEL_COST)+' свободных рублей. С шансом 50% количество всех ваших монет вырастет в 10 раз. С шансом 50% вы вернётесь в самое начало: всё сбросится, кроме выбранной сложности.','Перед вращением колесо просит подтвердить, потому что проиграть можно всё.']},
       {t:'Сохранение',b:['Прогресс сохраняется в этом браузере. Пока вас нет, рынок идёт дальше: ферма добывает биткоины, а прогнозы продолжают сбываться.','Правила всегда можно открыть кнопкой «Как играть», сложность сменить кнопкой внизу (прогресс при этом сбросится).']}
@@ -766,6 +785,15 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
     wArmed=false;clearTimeout(wTimer);spin();
   });
   $('diffOpen').addEventListener('click',openDiff);
+  $('hintBtn').addEventListener('click',function(){
+    if(S.pend||!S.fc||S.fcSeen)return;
+    var cost=hintCost(); if(S.cash<cost)return;
+    if(typeof S.fcUp!=='boolean')S.fcUp=Math.random()<DIF().up;
+    S.cash-=cost; S.fcSeen=true;
+    var c=byId(S.fc);
+    say('<b>Подсказка за '+money(cost)+':</b> '+c.name+(S.fcUp?' взлетит <span class="up">↑</span>':' обвалится <span class="down">↓</span>'));
+    render();
+  });
 
   $('tutOpen').addEventListener('click',openTut);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('tut').hidden)closeTut();else if(!$('diffDlg').hidden&&S.diff)closeDiff()}});

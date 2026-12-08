@@ -384,7 +384,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
 
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="restart ghost" id="tutOpen">Как играть</button><button class="restart" id="restart2">Начать заново</button><button class="restart ghost" id="diffOpen">Сложность</button></div>
 
-  <p class="foot">Стартовые цены взяты из Walt (бывший Кошелёк) на 7 декабря 2026. Gram — новое название Toncoin (TON). Дальше цены меняются случайно каждые 2 секунды, время игры не ограничено, прогресс сохраняется в этом браузере, комиссия за сделку 0,3%. Каждые 20 секунд выходит прогноз на одну из монет (кроме USDT и Bitcoin): указано, на сколько она может вырасти или упасть и с каким шансом, рынок уже учёл ожидания в цене, а покупка такой монеты до итога ограничена. Исход можно узнать заранее за деньги (3% капитала, не меньше 1 000 ₽). Видеокарт можно купить не больше 10, добыча идёт раз в 40 секунд. Это игра, не инвестсовет.</p>
+  <p class="foot">Стартовые цены взяты из Walt (бывший Кошелёк) на 7 декабря 2026. Gram — новое название Toncoin (TON). Дальше цены меняются случайно каждые 2 секунды, время игры не ограничено, прогресс сохраняется в этом браузере, комиссия за сделку 0,3%. Каждые 20 секунд выходит прогноз на одну из монет (кроме USDT и Bitcoin): указано, на сколько она может вырасти или упасть и с каким шансом, рынок уже учёл ожидания в цене. Исход можно узнать заранее за деньги (3% капитала, не меньше 1 000 ₽), но не больше 10 раз в час, и подсказка ошибается примерно в 20% случаев. Подсказки доступны только на сложности «Легко». Видеокарт можно купить не больше 10, добыча идёт раз в 40 секунд. Это игра, не инвестсовет.</p>
 </div>
 
 <script>
@@ -404,7 +404,11 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   COINS.push({id:'verity',name:'Verity',sym:'VERITY',price:10000,vol:0.011,color:'#ffd43b',glyph:'<svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="22" fill="#ffd43b"/><circle cx="15" cy="18" r="2.6" fill="#3a2a00"/><circle cx="29" cy="18" r="2.6" fill="#3a2a00"/><path d="M12 26 Q22 37 32 26" fill="none" stroke="#3a2a00" stroke-width="2.6" stroke-linecap="round"/></svg>'});
   COINS.push({id:'romanko',name:'Романко коин',sym:'ROMANKO',price:1000,vol:0.012,color:'#444',glyph:'<img src="data:image/jpeg;base64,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" width="44" height="44" alt="" style="border-radius:50%;object-fit:cover;display:block">'});
   COINS.push({id:'plocin',name:'Плоцинский коин',sym:'PLOC',price:20,vol:0.012,color:'#444',glyph:'<img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBi6vbPnExyemOM0034eM4bOO9eWXttrUOfJuC4XtnB/qKz4/FWr2LiNi+B2ZcV46w99me99acX7yPWpZw2TwDVc3A5xg+1cRZeMbi44kC7sZwBj8vWt201ZblA46GpdJx3N4V1LY1WfqcU6Jtw7Gqpk3jORzSxSMvfihIbLc8QZcEDFUniByAPxqaW4OOtQiXnmtoIxqIj+zl26c9vevSvh3G9wq2h3YlG0jPBIrhIRG33uh9K7/4ZRMNUQE5CAt/SvRwq948nGv8Ads9XjgFpbLbQqCx4PH3j/hWLquiLkmHCyD70fbPtWqJ38wyqCOy02WPeRGjbhGcu/qT7+le0qa2Z8zGo07o+P9Rk1S3dg1pEMfwmcZ/lWFc6/g+Vfae+3uchxV/xNpWnLoILxXQ1OKX97c/am+ZO52dP5YzXERxX0PmEzkoMbCW3BhXzcKSaufX1K7jLlaOw0yHTb9t1vPsOc7TXRWunPEeCNp549a4iXT5bIxyviNyAdw4BPp7V2HhrUppyIJPmI9ayqRa1RvSaZtKpRApPNLuIG3NWZ7ZlAO3tWc4LSBWHQ561jHU63oTNJjqRiqU2rW0J+aVQfrUer39rZxHz51jJ45PNcuTY30v+tlC567a7KNO+rOKvVa0idpZa3ayyBVlXPpmvavhfZiZHvMjZt25Hevniw8O2z4kguJD3GCK+jfg7BLb+DwsgJPnvtY9xx/XNejhYLnVmeNj6klSfMjuHbI6bQOgqLzsIEUYUcn3PrRM5PFQg5r2LaHz9z5f1mKK8y7RFHbrjoa4+40y3t5N8cEIYHIZUwRXp2o2cbKdpX6VizaarcMqj3xXx0J22P0CdO+6OIFq11IMo7fia6zw7pTQyRMsZAXjJ6gVo2+nW1sQx5PYYrctYRtUKuPQUqlTSxUKLJ7hENpznKiuVupBBvlHOB3rtbu2MdpwOSOa47Uot4kX0rKkb1Y2joecaxLcTzyzSIWkHKkjI69qXRBeXtzHChibexydvCr6nHSt690v95vXIPtUllpscj5clSfvEd69WFVJHj1KMnK9zX8MW4kuihwrpJsfacqw/vKe/pX1DpFgNI0q2sosARxjII7kZP6mvAPCdtby6np9lFGBH5yAnucsK+jJeGOK7sCrtyPIzWTSjAgZmY4x+RoVD6U2VA/YbvWonvTZxsHwcDgk4216E6llqeRCF3oeHSPHGp6ce2ayL66BJI/D3qa+n25649Kwp5i56818bFH6Q7Fi2nLSqGPOa7HT7fds288DiuF06Ka81KG1iGWc5J9AOtenaRYtbuC/OBU1HYqC5mGqRFbQKBg4xXDXakSS5HFegaw6lSMH6dq5Ge1RpmXKjdRSHVjpocpcD5sDoabFHuPAq1fWUtrMVkGVycGooEbf06V1J2OPlUkdz8M7IXXiWwXbkJJ5jfRRmvdH5Jryj4PadLNcXt4gx5MYVW/2mP+ANeo/aVEbPL+7ZBlgTgfXPpXtYCSjTu+p8rmsXOtaPQbPMkCGRyAAM8nH+RXnXiHXpdfla3t2K2IOGfoZ/8F/nVnxRrZ1SdLUTrFZMu/BJDTc4GR/d9B36mpvDeiRalM0jrmCEhdv95vQ1nXxDqPljsFCgqau9zyTVCS7Lk1hsCJCV3Fjxiuk1u2aOZgQRzistLdUHbJrwk9D6zmLnhK9i0nWEuriPfGVKMcZ25713/wDbFnKNtsUbPOVbn8utcBaW5B3MOBzzVi9YRFZB8hxwRwRUSSbN6dRxVjo9Y1NiMHK56c1zNxdvNLhMknpUM3ilFi8i7Uyn+F14b8fX61RS/V2Pkrs3dSTk/hVQjYcqqaLerX6TRpApLyKfnfsD6CmWMfmkDHNVJ5LeyaOOQnzJOQoGcD1PoK6zwhbRfbY76ZN0MJBAI+83pWqTbscc6iinJnsfgnw8/hrw5bxOoWe4/fy565I4H4D+tS6tYT3ZJ/10CDcbZeDK3+0f7o9O9LompW9zB9oFpbxIucFQRk9wB2qDVNdvWJjtoiqj0FdftJQXLfTseK4KcnK2rMLXtDnurZbm9QpMBlGQDdAOwx6e3Sr7azpnw68L20mrzxi6dC4hU/NK57AdcDgVVfxBqMSkT2/mp9MEfSuL1i1PinxPpdnfbW+1XDKl/MuZR8u4xqBwGwvfggDAz0IVtXbcU6OmuxoePfCjxlryzUvAx59VPpXk+q2tzKxQMy9vl4r6SuULGRJFBBGCCMgivNvFHhQW8puoEzGT2HT615qlbU9eE+bRnDaZeX1hZK0yi9jThtxxIo+vf8abf+JbF4yJra5gHqy7gPxFbsdssWXjAB7gjg1k6xpNrcxt5TCBjztPTPtVRlFvU66bWzOUn1jShKZROzkdFWJj/Sq3/CRTTTBLG18vJ/1kwyfwXp+dWpdEkVsF4vzrU0jQ4IZFllxIw5CgcV0e4ipcqRoaHoJlQTXTM0jkPJI/LHsB/wDWrvdPt13LbwqFVQAPb1rP8M28GtpcQwTIs9vMqurLkfdyMe3UfUVsR6dco6PBDnB5Xv8Age/8/argvtHkV6nM7HU2FyIYVQNiNOOO1btvq9kqAffbH8NcYguFYkqw7EHv9f8APrU1qs0EyvFG7Ln7uP8AP+T7UGDR2cdzaXpx5Qz6gYNPvodPWze1voIZIZcZjdc59D6gjqCORWdaNqDIPsdqfm/jK8j8/wDPNW4dHZpDLf3KZ64zuP6U1ddCXZ9T/9k=" width="44" height="44" alt="" style="border-radius:50%;object-fit:cover;display:block">'});
+  COINS.push({id:'pahan',name:'Пахан коин',sym:'PAHAN',price:500,vol:0.012,color:'#444',glyph:'<img src="data:image/jpeg;base64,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" width="44" height="44" alt="" style="border-radius:50%;object-fit:cover;display:block">'});
 
+  var CAPX={btc:3,eth:5}, OFFLINE=false;
+  function maxPrice(c){return c.start*(CAPX[c.id]||1e6)}
+  function growFade(c){var cx=CAPX[c.id]; if(!cx)return 1; return Math.max(0,1-Math.log(c.price/c.start)/Math.log(cx))}
   var S={}, sel='gram', tab='crypto', timerId=null, lastSeen=Date.now(), paused=false;
   var $=function(id){return document.getElementById(id)};
 
@@ -425,7 +429,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   function marketEvent(){
     var pool=COINS.filter(function(x){return x.id!=='usdt'&&x.id!=='btc'&&x.id!==S.fc}), c=pool[Math.floor(Math.random()*pool.length)], r=Math.random(), h;
     if(r<0.5){
-      var up=r>=0.25; c.price=up?Math.min(c.price*1.5,c.start*1e6):Math.max(c.price*0.7,c.start*0.01);
+      var up=r>=0.25; c.price=up?Math.min(c.price*1.5,maxPrice(c)):Math.max(c.price*0.7,c.start*0.01);
       h=S.hist[c.id]; h[h.length-1]=c.price;
       say(up?'<b>Мем-раш:</b> '+c.name+' +50% <span class="up">↑</span>':'<b>Взлом биржи:</b> '+c.name+' −30% <span class="down">↓</span>');
     }else if(r<0.75){S.volM=2.5;S.volLeft=30;say('<b>Рынок штормит:</b> минуту цены скачут сильнее, и вверх, и вниз')}
@@ -543,7 +547,10 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
       var pool=COINS.filter(function(x){return x.id!=='usdt'}), co=pool[Math.floor(Math.random()*pool.length)];
       S.hold[co.id]+=v/co.price; txt='монеты '+co.name+' на '+money(v)}
     else if(it.t==='boost'){S.farmBoost=Math.min(1800,(S.farmBoost||0)+c.boost); txt='доход фермы ×2 на '+Math.round(c.boost/60)+' мин'}
-    else if(it.t==='hint'){S.freeHints=(S.freeHints||0)+1; txt='бесплатная подсказка к прогнозу'}
+    else if(it.t==='hint'){
+      if(hintsOn()){S.freeHints=(S.freeHints||0)+1; txt='бесплатная подсказка к прогнозу'}
+      else{v=Math.round(base*0.5); S.cash+=v; txt='вместо подсказки (она только на «Легко») '+money(v)}
+    }
     else{
       S.titles=S.titles||{};
       var left=TITLES.filter(function(t){return !S.titles[t]});
@@ -558,6 +565,11 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   }
   function DIF(){return DIFF[S.diff]||DIFF.easy}
   function mineRate(){return GPU_BTC*DIF().mine*(1+0.15*(S.fcool||0))*(1+0.15*(S.pres||0))}
+  var HINT_MAX=10, HINT_LIE=0.2, HT=[];
+  function hintPrune(){var now=Date.now();HT=HT.filter(function(t){return typeof t==='number'&&now-t<3600000})}
+  function hintsOn(){return S.diff==='easy'}
+  function hintLeft(){hintPrune();return Math.max(0,HINT_MAX-HT.length)}
+  function hintWait(){hintPrune();if(HT.length<HINT_MAX)return 0;return Math.ceil((Math.min.apply(null,HT)+3600000-Date.now())/1000)}
   function hintCost(){return Math.max(HINT_MIN,Math.round(total()*HINT_PCT))}
   function coinsValue(){var t=0;COINS.forEach(function(c){t+=S.hold[c.id]*c.price});return t}
   function say(h){$('news').innerHTML=h;$('news2').innerHTML=h}
@@ -646,7 +658,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
       if(c.id!=='usdt'){
         c.trend=(c.trend||0)*0.986+gauss()*c.vol*0.045;
         var gm=c.id==='btc'?1:gmult(S.upg||0);
-        r+=c.trend+DRIFT*gm;
+        if(!OFFLINE){var g=c.trend+DRIFT*gm; r+=g>0?g*growFade(c):g}
         if(c.id!=='btc'&&(S.upg||0)>=5)r=Math.abs(r)*0.16;
       }
       if(c.id!=='usdt'&&c.id!=='btc')r*=vm;
@@ -655,7 +667,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
       if(c.ramp&&c.ramp.n>0){p*=c.ramp.m;c.ramp.n--}
       if(c.id==='usdt'){var b=S.base[c.id];p=Math.max(b*0.985,Math.min(b*1.015,p))}
       c.price=Math.max(p,c.start*0.01);
-      if(c.id!=='usdt')c.price=Math.min(c.price,c.start*1e6);
+      if(c.id!=='usdt')c.price=Math.min(c.price,maxPrice(c));
       var h=S.hist[c.id];h.push(c.price);if(h.length>HN)h.shift();
     });
     if(S.n%FC_UPD===0)forecast();
@@ -683,12 +695,12 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
     var pool=COINS.filter(function(x){return x.id!=='usdt'&&x.id!=='btc'&&x.id!==prev});
     var n=pool[Math.floor(Math.random()*pool.length)];
     var p=DIF().up, U2=Math.round((0.15+Math.random()*0.45)*20)/20, D2=Math.round((0.15+Math.random()*0.35)*20)/20;
-    S.fc=n.id; S.fcP=p; S.fcU=U2; S.fcD=D2; S.fcUp=Math.random()<p; S.fcSeen=false; S.fcBought=0;
+    S.fc=n.id; S.fcP=p; S.fcU=U2; S.fcD=D2; S.fcUp=Math.random()<p; S.fcSeen=false; S.fcHint=null; S.fcBought=0;
     S.fcLim=Math.round(total()*LIM_PCT);
     /* рынок сразу закладывает ожидаемый исход в цену, поэтому слепая покупка в среднем ничего не даёт */
     var f=1/(p*(1+U2)+(1-p)*(1-D2));
     n.ramp={n:RAMP,m:Math.pow(f,1/RAMP)};
-    say((msg?msg+'<br>':'')+'<b>Новый прогноз:</b> '+n.name+': +'+Math.round(U2*100)+'% (шанс '+Math.round(p*100)+'%) или −'+Math.round(D2*100)+'% (шанс '+Math.round((1-p)*100)+'%). Рынок уже заложил ожидания в цену. Итог через '+FC_SEC+' секунд. Покупка этой монеты до итога: не больше '+money(S.fcLim)+'.');
+    say((msg?msg+'<br>':'')+'<b>Новый прогноз:</b> '+n.name+': +'+Math.round(U2*100)+'% (шанс '+Math.round(p*100)+'%) или −'+Math.round(D2*100)+'% (шанс '+Math.round((1-p)*100)+'%). Рынок уже заложил ожидания в цену. Итог через '+FC_SEC+' секунд.');
   }
 
   function finish(){
@@ -710,7 +722,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   function save(){
     try{
       localStorage.setItem(KEY,JSON.stringify({
-        t:Date.now(),cash:S.cash,hold:S.hold,hist:S.hist,base:S.base,left:S.left,gpus:S.gpus,mined:S.mined,upg:S.upg,ach:S.ach,stats:S.stats,sel:sel,n:S.n,mineTick:S.mineTick,fc:S.fc,fcUp:S.fcUp,fcSeen:S.fcSeen,fcU:S.fcU,fcD:S.fcD,fcP:S.fcP,fcLim:S.fcLim,fcBought:S.fcBought,fcLog:S.fcLog,freeAt:S.freeAt,farmBoost:S.farmBoost,freeHints:S.freeHints,titles:S.titles,pres:S.pres,dq:S.dq,streak:S.streak,lastDay:S.lastDay,stakes:S.stakes,orders:S.orders,evIn:S.evIn,volLeft:S.volLeft,volM:S.volM,fcool:S.fcool,autosell:S.autosell,diff:S.diff,pend:S.pend,goalIdx:S.goalIdx,
+        t:Date.now(),cash:S.cash,hold:S.hold,hist:S.hist,base:S.base,left:S.left,gpus:S.gpus,mined:S.mined,upg:S.upg,ach:S.ach,stats:S.stats,sel:sel,n:S.n,mineTick:S.mineTick,fc:S.fc,fcUp:S.fcUp,fcSeen:S.fcSeen,fcU:S.fcU,fcD:S.fcD,fcP:S.fcP,fcLim:S.fcLim,fcBought:S.fcBought,fcLog:S.fcLog,freeAt:S.freeAt,farmBoost:S.farmBoost,freeHints:S.freeHints,titles:S.titles,pres:S.pres,dq:S.dq,streak:S.streak,fcHint:S.fcHint,ht:HT,lastDay:S.lastDay,stakes:S.stakes,orders:S.orders,evIn:S.evIn,volLeft:S.volLeft,volM:S.volM,fcool:S.fcool,autosell:S.autosell,diff:S.diff,pend:S.pend,goalIdx:S.goalIdx,
         coins:COINS.map(function(c){return {id:c.id,price:c.price,start:c.start,trend:c.trend,ramp:c.ramp||null}})
       }));
     }catch(e){}
@@ -725,7 +737,8 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
       steps=1+Math.floor(rem/UPDATE_SEC);
       S.left=UPDATE_SEC-(rem%UPDATE_SEC);
       if(steps>43200)steps=43200;
-      for(var i=0;i<steps;i++)update();
+      OFFLINE=true;
+      try{for(var i=0;i<steps;i++)update()}finally{OFFLINE=false}
     }
     return steps;
   }
@@ -741,22 +754,25 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
       var raw=localStorage.getItem(KEY)||localStorage.getItem('crypto-market-v1'); if(!raw)return false;
       var d=JSON.parse(raw);
       if(!d||typeof d.cash!=='number'||!d.coins)return false;
-      S={cash:d.cash,hold:d.hold||{},hist:d.hist||{},base:d.base||{},left:Math.min(d.left||UPDATE_SEC,UPDATE_SEC),over:false,gpus:d.gpus||0,mined:d.mined||0,upg:d.upg||0,ach:d.ach||{},stats:Object.assign({trades:0,verity:0,burned:0},d.stats||{}),prev:{},n:d.n||0,mineTick:d.mineTick||0,fc:d.fc||null,fcUp:(typeof d.fcUp==='boolean')?d.fcUp:null,fcSeen:!!d.fcSeen,fcU:d.fcU||0.3,fcD:d.fcD||0.3,fcP:d.fcP||0.5,fcLim:d.fcLim||0,fcBought:d.fcBought||0,fcLog:d.fcLog||[],freeAt:d.freeAt||0,farmBoost:d.farmBoost||0,freeHints:d.freeHints||0,titles:d.titles||{},pres:d.pres||0,dq:d.dq||null,streak:d.streak||0,lastDay:d.lastDay||'',stakes:d.stakes||[],orders:d.orders||[],evIn:d.evIn||75,volLeft:d.volLeft||0,volM:d.volM||1,fcool:d.fcool||0,autosell:!!d.autosell,diff:d.diff||'normal',pend:d.pend||null,goalIdx:d.goalIdx||0,legacy:false};
+      S={cash:d.cash,hold:d.hold||{},hist:d.hist||{},base:d.base||{},left:Math.min(d.left||UPDATE_SEC,UPDATE_SEC),over:false,gpus:d.gpus||0,mined:d.mined||0,upg:d.upg||0,ach:d.ach||{},stats:Object.assign({trades:0,verity:0,burned:0},d.stats||{}),prev:{},n:d.n||0,mineTick:d.mineTick||0,fc:d.fc||null,fcUp:(typeof d.fcUp==='boolean')?d.fcUp:null,fcSeen:!!d.fcSeen,fcU:d.fcU||0.3,fcD:d.fcD||0.3,fcP:d.fcP||0.5,fcLim:d.fcLim||0,fcBought:d.fcBought||0,fcLog:d.fcLog||[],freeAt:d.freeAt||0,farmBoost:d.farmBoost||0,freeHints:d.freeHints||0,titles:d.titles||{},pres:d.pres||0,dq:d.dq||null,streak:d.streak||0,lastDay:d.lastDay||'',stakes:d.stakes||[],orders:d.orders||[],evIn:d.evIn||75,volLeft:d.volLeft||0,volM:d.volM||1,fcool:d.fcool||0,autosell:!!d.autosell,fcHint:d.fcHint||null,diff:d.diff||'normal',pend:d.pend||null,goalIdx:d.goalIdx||0,legacy:false};
       sel=d.sel||'gram';
       d.coins.forEach(function(sc){
         var c=COINS.filter(function(x){return x.id===sc.id})[0];
         if(c){c.price=sc.price;c.start=sc.start;c.trend=sc.trend||0;c.ramp=sc.ramp||null}
       });
       COINS.forEach(function(c){
-        S.prev[c.id]=c.price;
         if(!c.start)c.start=c.price;
+        if(c.id!=='usdt'&&c.price>maxPrice(c))c.price=maxPrice(c);
+        S.prev[c.id]=c.price;
         c.trend=c.trend||0;
         if(!S.hold[c.id])S.hold[c.id]=0;
         if(!S.hist[c.id])S.hist[c.id]=makeHistory(c);
+        if(c.id!=='usdt')S.hist[c.id]=S.hist[c.id].map(function(v){return Math.min(v,maxPrice(c))});
         if(!S.base[c.id])S.base[c.id]=c.start||c.price;
       });
       var before=S.mined;
       var n=S.diff?advance(Math.floor((Date.now()-d.t)/1000)):0;
+      HT=Array.isArray(d.ht)?d.ht:[]; hintPrune();
       lastSeen=Date.now();
       $('end').hidden=true;
       buildList(); render();
@@ -825,11 +841,12 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
     $('wBtn').textContent=S.pend?'Крутится…':(wArmed?'Точно? Спишется '+money(WHEEL_COST)+', 50% потерять всё':'Крутить за '+money(WHEEL_COST));
     $('diffOpen').textContent='Сложность: '+(S.diff?DIFF[S.diff].name:'не выбрана');
     var hc=hintCost(), fcC=S.fc?byId(S.fc):null;
-    if(fcC)$('hintInfo').innerHTML='Прогноз на <b>'+fcC.name+'</b>: +'+Math.round(S.fcU*100)+'% (шанс '+Math.round(S.fcP*100)+'%) или −'+Math.round(S.fcD*100)+'%<br>'+(S.fcSeen?(S.fcUp?'<span class="up">Подсказка: вырастет ↑</span>':'<span class="down">Подсказка: упадёт ↓</span>'):'Исход пока неизвестен')+'<br><span class="hold">Можно докупить до итога: '+money(Math.max(0,(S.fcLim||0)-(S.fcBought||0)))+'</span>'+((S.fcLog&&S.fcLog.length)?'<br><span class="hold">Последние прогнозы: '+S.fcLog.map(function(x){return x==='u'?'↑':'↓'}).join(' ')+'</span>':'');
+    if(fcC)$('hintInfo').innerHTML='Прогноз на <b>'+fcC.name+'</b>: +'+Math.round(S.fcU*100)+'% (шанс '+Math.round(S.fcP*100)+'%) или −'+Math.round(S.fcD*100)+'%<br>'+(S.fcSeen?((S.fcHint?S.fcHint==='u':S.fcUp)?'<span class="up">Подсказка: вырастет ↑</span>':'<span class="down">Подсказка: упадёт ↓</span>')+' <span class="hold">(может быть ложной)</span>':'Исход пока неизвестен')+(hon?'<br><span class="hold">Подсказок в этот час: '+hintLeft()+' из '+HINT_MAX+'. Подсказка ошибается примерно в '+Math.round(HINT_LIE*100)+'% случаев.</span>':'<br><span class="hold">Подсказки доступны только на сложности «Легко».</span>')+((S.fcLog&&S.fcLog.length)?'<br><span class="hold">Последние прогнозы: '+S.fcLog.map(function(x){return x==='u'?'↑':'↓'}).join(' ')+'</span>':'');
     else $('hintInfo').textContent='Первый прогноз скоро появится';
     var fh=(S.freeHints||0)>0;
-    $('hintBtn').textContent=S.fcSeen?'Подсказка куплена':(fh?'Бесплатная подсказка (осталось '+S.freeHints+')':'Узнать исход за '+money(hc));
-    $('hintBtn').disabled=!fcC||!!S.fcSeen||!!S.pend||(!fh&&S.cash<hc);
+    var hw=hintWait(), hon=hintsOn();
+    $('hintBtn').textContent=!hon?'Подсказки есть только на сложности «Легко»':S.fcSeen?'Подсказка получена':(hw>0?'Лимит подсказок, снова через '+fmtWait(hw):(fh?'Бесплатная подсказка (осталось '+S.freeHints+')':'Узнать исход за '+money(hc)));
+    $('hintBtn').disabled=!hon||!fcC||!!S.fcSeen||!!S.pend||hw>0||(!fh&&S.cash<hc);
     ['free','common','rare','legend'].forEach(function(k){
       var b=$('k_'+k), cost=caseCost(k);
       if(k==='free'){var w=Math.ceil(((S.freeAt||0)-Date.now())/1000);b.textContent=w>0?'Через '+fmtWait(w):'Открыть бесплатно';b.disabled=w>0||!!S.pend}
@@ -943,7 +960,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
       {t:'Добро пожаловать',b:['Вы начинаете с '+money(START_CASH)+'. Покупайте монеты, пока они дешёвые, и продавайте, когда подорожают.','Цели идут по очереди: сначала '+money(goalAt(0).goal)+' (награда '+money(goalAt(0).reward)+'), потом '+money(goalAt(1).goal)+' (награда '+money(goalAt(1).reward)+') и так далее, награды растут. В капитал входят рубли, монеты и видеокарты по цене перепродажи.']},
       {t:'Три вкладки',b:['«Крипта»: новости и прогнозы, список монет, график, покупка и продажа, улучшение роста.','«Майнинг»: покупка видеокарт, которые добывают биткоины.','«Колесо»: рискованное колесо удачи.']},
       {t:'Как идёт торговля',b:['Цены меняются каждые 2 секунды. Нажмите на монету в списке, и ниже откроются график и кнопки покупки и продажи.','За каждую сделку берётся комиссия 0,3%. USDT почти не двигается, на нём можно переждать бурю.']},
-      {t:'Прогнозы и сложность',b:['Каждые '+FC_SEC+' секунд выходит прогноз на одну из монет (кроме USDT и Bitcoin): указано, на сколько она может вырасти или упасть и с каким шансом. На сложности «'+d.name+'» шанс роста '+up+'%.','Рынок уже заложил ожидания в цену, поэтому слепо покупать монету под прогнозом невыгодно. Покупка такой монеты до итога ограничена '+Math.round(LIM_PCT*100)+'% вашего капитала.','Итог приходит через '+FC_SEC+' секунд, цена движется плавно. После падения монета остаётся в игре по новой цене.','Исход можно узнать за деньги: подсказка стоит '+Math.round(HINT_PCT*100)+'% капитала (не меньше '+money(HINT_MIN)+'), чем вы богаче, тем дороже. Она точная, но из-за лимита лёгких денег не даёт: полезна, когда эта монета у вас уже есть.']},
+      {t:'Прогнозы и сложность',b:['Каждые '+FC_SEC+' секунд выходит прогноз на одну из монет (кроме USDT и Bitcoin): указано, на сколько она может вырасти или упасть и с каким шансом. На сложности «'+d.name+'» шанс роста '+up+'%.','Рынок уже заложил ожидания в цену, поэтому слепо покупать монету под прогнозом невыгодно.','Итог приходит через '+FC_SEC+' секунд, цена движется плавно. После падения монета остаётся в игре по новой цене.','Исход можно узнать за деньги: подсказка стоит '+Math.round(HINT_PCT*100)+'% капитала (не меньше '+money(HINT_MIN)+'), чем вы богаче, тем дороже. Она точная, но из-за лимита лёгких денег не даёт: полезна, когда эта монета у вас уже есть.']},
       {t:'Как заработать больше',b:['Видеокарта за '+money(GPU_PRICE)+' раз в '+MINE_SEC+' секунд приносит '+(mineRate()*MINE_SEC).toLocaleString('ru-RU',{maximumFractionDigits:6})+' BTC. Больше '+GPU_MAX+' видеокарт купить нельзя. Продать видеокарту можно за 80% цены.','Улучшение роста стоит от 2 000 ₽, каждое следующее вдвое дороже. Оно ускоряет рост всех монет, кроме USDT и Bitcoin.','За достижения дают бонусные рубли.']},
       {t:'Колесо удачи',b:['Один оборот стоит '+money(WHEEL_COST)+' свободных рублей. С шансом 50% количество всех ваших монет вырастет в 10 раз. С шансом 50% вы вернётесь в самое начало: всё сбросится, кроме выбранной сложности.','Перед вращением колесо просит подтвердить, потому что проиграть можно всё.']},
       {t:'Кейсы',b:['Во вкладке «Кейсы» можно открывать кейсы за рубли: деньги, монеты, ферма ×2 на несколько минут, бесплатная подсказка или коллекционный титул. Цена кейса растёт вместе с вашим капиталом.','Раз в сутки доступен бесплатный кейс. В среднем платный кейс немного дешевле своей цены, так что это не способ заработать.']},
@@ -1026,7 +1043,7 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
     paused=true;
     $('updc').innerHTML='<h2>🚀 Вышло глобальное обновление!</h2>'+
       '<p><b>Ваш прогресс сохранён</b>: деньги, монеты, видеокарты и достижения на месте.</p>'+
-      '<p>Что нового:<br>• прогнозы на монеты каждые 20 секунд (подсказку можно купить)<br>• выбор сложности<br>• кейсы и колесо удачи<br>• вклады, ордера и ежедневные задания<br>• престиж и титулы<br>• видеокарт можно держать не больше 10, добыча раз в 40 секунд</p>'+
+      '<p>Что нового:<br>• прогнозы на монеты каждые 20 секунд (подсказки только на сложности «Легко»)<br>• выбор сложности<br>• кейсы и колесо удачи<br>• вклады, ордера и ежедневные задания<br>• престиж и титулы<br>• видеокарт можно держать не больше 10, добыча раз в 40 секунд</p>'+
       '<p class="hold">Сложность по умолчанию «Средне». Сменить её можно позже, но тогда игра начнётся заново.</p>'+
       '<div class="tutb"><button class="restart" id="updOk">Понятно, играть</button></div>';
     $('updDlg').hidden=false;
@@ -1049,12 +1066,6 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
     var c=COINS.filter(function(x){return x.id===sel})[0];
     if(act==='buy'){
       var amt=S.cash*f; if(amt<1)return;
-      if(c.id===S.fc){
-        var left=Math.max(0,(S.fcLim||0)-(S.fcBought||0));
-        if(left<1){say('<b>Лимит:</b> '+c.name+' под прогнозом, покупка закрыта до итога');return}
-        if(amt>left)amt=left;
-        S.fcBought=(S.fcBought||0)+amt;
-      }
       S.hold[c.id]+=amt*(1-FEE)/c.price; S.cash-=amt;
       S.stats.trades++;dq('trades');
       if(c.id==='verity'){S.stats.verity++;smileys();}
@@ -1177,13 +1188,14 @@ a.restart{display:inline-block;text-decoration:none;text-align:center}
   $('autoBtn').addEventListener('click',buyAuto);
   $('kClose').addEventListener('click',function(){if(!kDone)finishAnim();else $('kAnim').hidden=true});
   $('hintBtn').addEventListener('click',function(){
-    if(S.pend||!S.fc||S.fcSeen)return;
+    if(!hintsOn()||S.pend||!S.fc||S.fcSeen||hintLeft()<=0)return;
     var free=(S.freeHints||0)>0, cost=free?0:hintCost(); if(!free&&S.cash<cost)return;
     if(typeof S.fcUp!=='boolean')S.fcUp=Math.random()<DIF().up;
     if(free)S.freeHints--; else S.cash-=cost;
-    S.fcSeen=true;
+    S.fcSeen=true; HT.push(Date.now());
+    var shown=(Math.random()<HINT_LIE)?!S.fcUp:S.fcUp; S.fcHint=shown?'u':'d';
     var c=byId(S.fc);
-    say('<b>Подсказка '+(free?'(бесплатная)':'за '+money(cost))+':</b> '+c.name+(S.fcUp?' взлетит <span class="up">↑</span>':' обвалится <span class="down">↓</span>'));
+    say('<b>Подсказка '+(free?'(бесплатная)':'за '+money(cost))+':</b> '+c.name+(shown?' взлетит <span class="up">↑</span>':' обвалится <span class="down">↓</span>'));
     render();
   });
 
